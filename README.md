@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BagiBareng
 
-## Getting Started
+Split bill dari foto struk. PWA khusus HP (tidak ada tampilan desktop). Next.js 16 + Tailwind v4.
 
-First, run the development server:
+## Alur
+
+1. **Foto → teks (di HP).** Tesseract.js membaca struk di perangkat (adaptive threshold untuk bayangan/kertas thermal pudar). Foto **tidak** dikirim ke server. Struk panjang bisa difoto 2–4 bagian.
+2. **Teks → JSON.** Tiap baris jadi `{ t, n }` (teks + angka rupiah yang terdeteksi), supaya token AI hemat.
+3. **AI merapikan** (`/api/tidy`, SumoPod → Claude Haiku, sama seperti Stashed). Item (nama rapi, qty, total baris, add-on & diskon per item), pajak/service/diskon/ongkir/pembulatan, subtotal & total tercetak.
+4. **Cek "tanpa miss" di server.** Setiap baris yang berisi angka harus dipakai sebagai item, biaya, atau dilewati dengan alasan (total, pembayaran, kembalian…). Jumlah item harus cocok dengan subtotal, dan item + biaya harus cocok dengan total. Kalau tidak cocok, AI dipanggil sekali lagi dengan daftar masalahnya. Selisih yang tetap tidak bisa dijelaskan **tidak dipaksa cocok**: selisihnya ditampilkan ke pengguna.
+5. **Pembagian.** Per item (bisa porsi, misal 3 es teh → Budi 2, Ani 1). Pajak, service, dan diskon dibagi proporsional, ongkir dibagi rata. Pembulatan memakai metode *largest remainder*, jadi total semua orang selalu pas sampai rupiah terakhir.
+
+## Setup
 
 ```bash
+cp .env.example .env.local   # isi SUMOPOD_API_KEY
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Env | |
+|---|---|
+| `SUMOPOD_API_KEY` | wajib, hanya di server |
+| `SUMOPOD_MODEL` | opsional; kosong = Claude Haiku terbaru di SumoPod |
+| `SUMOPOD_REASONING_EFFORT` | opsional; default `low` (hemat token, akurasinya sama di pengujian), `default` = bawaan model |
+| `APP_TOKEN` | opsional; kalau di-set, aplikasi meminta token sekali (Pengaturan) dan mengirim `X-BagiBareng-Token` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## PWA (setelan sama dengan Rayce)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `scripts/build-sw.mjs` membuat `public/sw.js` dengan versi baru setiap `dev`/`build`. Isinya precache app shell `/`, cache-first untuk `/_next/static` dan data Tesseract, dan `/api` tidak pernah di-cache. SW baru langsung mengambil alih.
+- `components/PwaClient.tsx`: memanggil `reg.update()` saat app kembali ke foreground (throttle 1 menit) dan tiap 30 menit, lalu reload sekali saat `controllerchange`. Di mode standalone: tidak ada long-press, seleksi teks, atau pinch/double-tap zoom (input tetap bisa diseleksi).
+- `next.config.ts`: `/sw.js` di-serve dengan `no-cache, no-store, must-revalidate`, dan manifest dengan `no-cache`.
+- Ikon: `npm run icons` (dari `scripts/icon.svg`).

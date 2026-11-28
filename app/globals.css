@@ -1,314 +1,202 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
-
-.custom-steps {
-  display: flex !important;
-  align-items: center !important;
-  width: 100%;
-  margin-bottom: 28px;
-}
-
-.custom-step {
-  display: flex !important;
-  align-items: center !important;
-  flex: 1;
-  position: relative;
-  min-width: 0;
-}
-
-.custom-step-inner {
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px;
-  min-width: 0;
-}
-
-.custom-step-icon {
-  width: 32px !important;
-  height: 32px !important;
-  border-radius: 50% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  font-size: 13px;
-  flex-shrink: 0;
-  transition: all 0.25s;
-  border: 2px solid #e0e0e0 !important;
-  background: #fff !important;
-  color: #bfbfbf !important;
-}
-
-.custom-step-icon.active {
-  background: #f5a623 !important;
-  border-color: #f5a623 !important;
-  color: #fff !important;
-  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.18) !important;
-}
-
-.custom-step-icon.done {
-  background: #fff7e6 !important;
-  border-color: #f5a623 !important;
-  color: #f5a623 !important;
-}
-
-.custom-step-label {
-  font-size: 12px !important;
-  font-weight: 400 !important;
-  color: #bfbfbf !important;
-  white-space: nowrap;
-  transition: all 0.25s;
-  line-height: 1.2;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.custom-step-label.active {
-  font-weight: 800 !important;
-  color: #1a1a2e !important;
-}
-
-.custom-step-label.done {
-  font-weight: 500 !important;
-  color: #f5a623 !important;
-}
-
-.custom-step-line {
-  flex: 1;
-  flex-shrink: 1;
-  min-width: 8px;
-  height: 2px !important;
-  background: #e0e0e0 !important;
-  margin: 0 6px;
-  transition: background 0.25s;
-  display: block !important;
-}
-
-.custom-step-line.done {
-  background: #f5a623 !important;
-}
-
-@media (max-width: 520px) {
-  .custom-step-label {
-    display: none !important;
-  }
-
-  .custom-step-icon {
-    width: 28px !important;
-    height: 28px !important;
-    font-size: 11px !important;
-  }
-
-  .custom-step-line {
-    margin: 0 4px !important;
-    min-width: 6px !important;
-  }
-}
-
 @import "tailwindcss";
 
-/* ── Global base ── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@theme {
+  --color-cream: #fbf6ee;
+  --color-paper: #ffffff;
+  --color-ink: #1f1a17;
+  --color-ink-soft: #6f655c;
+  --color-ink-faint: #a99d90;
+  --color-line: #eee5d8;
+  --color-brand: #ff6a3d;
+  --color-brand-deep: #e84f23;
+  --color-brand-soft: #ffe8dc;
+  --color-ok: #1f9d61;
+  --color-ok-soft: #dcf4e7;
+  --color-warn: #c26a00;
+  --color-warn-soft: #fff1d6;
+  --color-bad: #d93a3a;
+  --color-bad-soft: #fde3e3;
+
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-jakarta), sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(31 26 23 / 0.04), 0 10px 30px -18px rgb(120 60 20 / 0.28);
+  --shadow-pop: 0 2px 6px rgb(31 26 23 / 0.06), 0 22px 44px -20px rgb(232 79 35 / 0.45);
+
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-sheet: sheet 0.32s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  --animate-fade: fade 0.2s ease-out both;
+  --animate-pop: pop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  --animate-bob: bob 3.2s ease-in-out infinite;
+  --animate-blink: blink 4.5s infinite;
+  --animate-wave: wave 1.6s ease-in-out infinite;
+  --animate-twinkle: twinkle 1.4s ease-in-out infinite;
+  --animate-confetti: confetti 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) both;
+  --animate-aurora: aurora 18s ease-in-out infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-jelly: jelly 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  --animate-shine: shine 3.6s ease-in-out infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+  }
+  @keyframes blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.1); }
+  }
+  @keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-18deg); }
+  }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(0.6); opacity: 0.4; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+  @keyframes confetti {
+    0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+    100% { transform: translate(var(--drift), 105vh) rotate(var(--spin)); opacity: 0.9; }
+  }
+  @keyframes aurora {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(10%, -8%) scale(1.15); }
+    66% { transform: translate(-8%, 10%) scale(0.9); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 8deg)); }
+  }
+  @keyframes jelly {
+    0% { transform: scale(0.6); }
+    60% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shine {
+    0% { transform: translateX(-120%) skewX(-20deg); }
+    55%, 100% { transform: translateX(260%) skewX(-20deg); }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes sheet {
+    from { transform: translateY(100%); }
+    to { transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
 }
 
-:root {
-  --primary: #f5a623;
-  --primary-light: #fff7e6;
-  --bg: #f7f8fa;
-  --card-bg: #ffffff;
-  --text: #1a1a2e;
-  --muted: #8c8c8c;
-  --border: #e8e8e8;
-  --radius: 16px;
-  --shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
-  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.12);
-}
-
+html,
 body {
-  font-family:
-    "Plus Jakarta Sans",
-    -apple-system,
-    sans-serif !important;
-  background: var(--bg) !important;
-  color: var(--text) !important;
-  min-height: 100vh;
+  /* full-width frosted bars must never cause sideways scrolling (clip keeps sticky working) */
+  overflow-x: clip;
 }
-
-/* ── Ant Design overrides ── */
-.ant-btn-primary {
-  background: var(--primary) !important;
-  border-color: var(--primary) !important;
-  color: #fff !important;
+html {
+  background: var(--color-cream);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
-
-.ant-btn-primary:hover {
-  background: #e6951a !important;
-  border-color: #e6951a !important;
-}
-
-.ant-steps .ant-steps-item-process .ant-steps-item-icon {
-  background: var(--primary) !important;
-  border-color: var(--primary) !important;
-}
-
-.ant-steps .ant-steps-item-finish .ant-steps-item-icon {
-  border-color: var(--primary) !important;
-}
-
-.ant-steps .ant-steps-item-finish .ant-steps-item-icon .ant-steps-icon {
-  color: var(--primary) !important;
-}
-
-.ant-steps
-  .ant-steps-item-finish
-  > .ant-steps-item-container
-  > .ant-steps-item-tail::after {
-  background-color: var(--primary) !important;
-}
-
-.ant-card {
-  border-radius: var(--radius) !important;
-  border: 1px solid var(--border) !important;
-  box-shadow: var(--shadow) !important;
-}
-
-.ant-tag {
-  border-radius: 99px !important;
-  font-weight: 600;
-}
-
-.ant-input,
-.ant-input-number,
-.ant-input-affix-wrapper {
-  border-radius: 10px !important;
-}
-
-/* ── Scrollbar ── */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
+body {
+  /* transparent so the fixed aurora (z -10) shows through; html paints the cream */
   background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+  font-feature-settings: "tnum" 0;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #d9d9d9;
-  border-radius: 3px;
+.tnum {
+  font-variant-numeric: tabular-nums;
 }
 
-/* ── Animations ── */
-.step-card-enter {
-  animation: fadeSlideIn 0.3s ease;
+/* receipt-style torn edge under a block */
+.zigzag {
+  --z: 10px;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
+  padding-bottom: calc(var(--z) + 6px);
 }
 
-@keyframes fadeSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* hide number spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
-/* ── Upload zone ── */
-.upload-zone {
-  border: 2px dashed #d9d9d9;
-  border-radius: 16px;
-  padding: 48px 24px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.2s;
-  background: #fafafa;
-}
-
-.upload-zone:hover,
-.upload-zone.dragging {
-  border-color: var(--primary);
-  background: var(--primary-light);
-}
-
-/* ── Person chips ── */
-.person-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 99px;
-  font-weight: 600;
-  font-size: 13px;
-  cursor: default;
-  user-select: none;
-  transition: transform 0.15s;
-}
-
-.person-chip:hover {
-  transform: scale(1.04);
-}
-
-/* ── Assign buttons ── */
-.assign-person-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 14px;
-  border-radius: 99px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  border: 2px solid #e8e8e8;
-  background: #fafafa;
-  color: #595959;
-  transition: all 0.15s;
-}
-
-.assign-person-btn:hover {
-  border-color: #bbb;
-}
-
-.assign-person-btn.selected {
+::selection {
+  background: var(--color-brand);
   color: #fff;
-  border-color: transparent;
 }
 
-/* ── Result card ── */
-.result-person-card {
-  border-radius: 16px;
-  padding: 20px;
+/*
+ * Installed PWA (class set by components/PwaClient.tsx): native-app feel —
+ * no long-press callouts / link previews, no text selection, no double-tap zoom.
+ * Form fields stay selectable so typing still works.
+ */
+html.app-mode {
+  touch-action: manipulation;
+}
+html.app-mode body,
+html.app-mode body * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+html.app-mode input,
+html.app-mode textarea,
+html.app-mode [contenteditable="true"],
+html.app-mode [data-allow-save],
+html.app-mode [data-allow-save] * {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* glossy sweep across primary buttons */
+.shine {
   position: relative;
   overflow: hidden;
 }
-
-.result-person-card::before {
+.shine::after {
   content: "";
   position: absolute;
-  top: -20px;
-  right: -20px;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  opacity: 0.15;
-  background: currentColor;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  animation: var(--animate-shine);
 }
 
-/* ── Responsive ── */
-@media (max-width: 600px) {
-  .ant-card-body {
-    padding: 14px !important;
-  }
+/* chunky "sticker" outline used on fun cards */
+.sticker {
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
 }
 
-@media (max-width: 480px) {
-  .upload-zone {
-    padding: 28px 12px;
-  }
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 12px);
 }
-
-@media (max-width: 360px) {
-  .upload-zone {
-    padding: 24px 12px;
-  }
+/* bottom sheets: breathing room above the home indicator / screen edge */
+.sheet-gap {
+  height: calc(max(env(safe-area-inset-bottom), 12px) + 28px);
+  flex-shrink: 0;
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
 }

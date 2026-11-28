@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#FF5A36"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- left half of the receipt -->
+  <path d="M132 108 h112 v300 l-18.7 -16 -18.7 16 -18.7 -16 -18.7 16 -18.7 -16 -18.5 16 z"
+        fill="#FFF8EE" transform="translate(-10 0) rotate(-6 188 258)"/>
+  <!-- right half -->
+  <path d="M268 108 h112 v300 l-18.7 -16 -18.7 16 -18.7 -16 -18.7 16 -18.7 -16 -18.5 16 z"
+        fill="#FFF8EE" transform="translate(10 0) rotate(6 324 258)"/>
+  <g transform="translate(-10 0) rotate(-6 188 258)" fill="#1F1A17">
+    <rect x="156" y="150" width="64" height="14" rx="7"/>
+    <rect x="156" y="190" width="88" height="12" rx="6" opacity=".25"/>
+    <rect x="156" y="222" width="70" height="12" rx="6" opacity=".25"/>
+    <rect x="156" y="254" width="80" height="12" rx="6" opacity=".25"/>
+  </g>
+  <g transform="translate(10 0) rotate(6 324 258)" fill="#1F1A17">
+    <rect x="268" y="190" width="88" height="12" rx="6" opacity=".25"/>
+    <rect x="268" y="222" width="70" height="12" rx="6" opacity=".25"/>
+    <rect x="268" y="254" width="80" height="12" rx="6" opacity=".25"/>
+    <rect x="292" y="320" width="64" height="18" rx="9"/>
+  </g>
+</svg>
