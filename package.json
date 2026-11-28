@@ -9,7 +9,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "splash": "node scripts/splash.mjs",
+    "bon3d": "blender -b --factory-startup -P scripts/bon3d/bon.py -- .bon3d && node scripts/bon3d/build.mjs .bon3d"
   },
   "dependencies": {
     "html-to-image": "^1.11.13",

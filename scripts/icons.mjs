@@ -1,29 +1,31 @@
 /**
- * App icons from scripts/icon.svg → public/   (npm run icons)
- *  - "any" icons + favicon keep the rounded corners (transparent outside)
- *  - Apple touch + maskable icons are full-bleed (iOS shows transparency as black,
- *    and both platforms cut their own shape)
+ * App icons from scripts/icon-source.png → public/ + app/favicon.ico   (npm run icons)
+ *
+ * The source is a finished rounded-square icon with transparent corners, so:
+ *  - "any" icons and the favicon keep its own rounded corners (transparent outside);
+ *  - the Apple touch icon and the maskable icon fill the whole square with the artwork
+ *    (iOS shows transparency as black, and both platforms cut their own shape anyway;
+ *    their corner radius is larger than the artwork's, so its corners never show).
  */
 import sharp from "sharp";
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const svg = readFileSync(join(here, "icon.svg"));
+const src = join(here, "icon-source.png");
 const out = (name) => join(here, "..", "public", name);
-const EDGE = "#FF6E3A";
+/** fills any see-through pixels on the full-bleed icons: the artwork's own cream edge */
+const EDGE = "#FCF6EE";
 
-const square = (size) => sharp(svg, { density: 384 }).resize(size, size);
+// crop to the artwork, then square it up
+const trimmed = await sharp(src).trim({ threshold: 1 }).toBuffer();
+const square = (size) =>
+  sharp(trimmed).resize(size, size, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } });
 const fullBleed = (size) =>
-  sharp(svg, { density: 384 })
-    .resize(Math.round(size * 1.16), Math.round(size * 1.16))
-    .extract({
-      left: Math.round(size * 0.08),
-      top: Math.round(size * 0.08),
-      width: size,
-      height: size,
-    })
+  sharp(trimmed)
+    .resize(Math.round(size * 1.1), Math.round(size * 1.1), { fit: "cover" }) // zoom past the rounded corners
+    .resize(size, size, { fit: "cover" })
     .flatten({ background: EDGE });
 
 const jobs = [

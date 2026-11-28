@@ -99,6 +99,8 @@ html,
 body {
   /* full-width frosted bars must never cause sideways scrolling (clip keeps sticky working) */
   overflow-x: clip;
+  /* like Stashed: no rubber-band / pull-to-refresh when dragging past the top or bottom */
+  overscroll-behavior: none;
 }
 html {
   background: var(--color-cream);
@@ -110,7 +112,6 @@ body {
   background: transparent;
   color: var(--color-ink);
   font-family: var(--font-sans);
-  overscroll-behavior-y: none;
   font-feature-settings: "tnum" 0;
 }
 
@@ -199,4 +200,89 @@ html.app-mode [data-allow-save] * {
 }
 .pt-safe {
   padding-top: env(safe-area-inset-top);
+}
+
+/* ───────── launch splash (components/Splash.tsx) ───────── */
+.splash {
+  /* the home screen's background; aurora + rays fade in on top */
+  background: var(--color-cream);
+}
+/* the splash finishes first: its foreground shrinks + fades, then home mounts */
+.splash-out .splash-fg {
+  animation: splash-leave 0.45s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+.splash-fade {
+  animation: splash-fade 0.8s 0.15s ease-out both;
+}
+.splash-rays {
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgb(255 106 61 / 0.1) 0deg 9deg, transparent 9deg 18deg);
+  mask-image: radial-gradient(circle, #000 0%, transparent 40%);
+  animation:
+    splash-fade 0.8s 0.2s ease-out both,
+    splash-spin 28s linear infinite;
+}
+.splash-glow {
+  transform: translate(-50%, -50%);
+  animation:
+    splash-fade 0.8s 0.2s ease-out both,
+    splash-pulse 2.4s ease-in-out infinite;
+}
+.splash-bon {
+  transform: translate(-50%, -50%);
+  animation: splash-hop 0.9s 0.1s cubic-bezier(0.3, 0.9, 0.4, 1) both;
+}
+.splash-buddy {
+  transform: translate(-50%, -50%) scale(0);
+  animation: splash-burst 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.splash-particle {
+  opacity: 0;
+  animation: splash-fly 1.5s cubic-bezier(0.15, 0.7, 0.3, 1) both;
+}
+.splash-letter {
+  text-shadow: 3px 4px 0 #ffd23f;
+  animation: splash-letter 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.splash-tag {
+  animation: splash-rise 0.5s 1.55s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes splash-leave {
+  to { opacity: 0; transform: scale(0.92); }
+}
+@keyframes splash-fade {
+  from { opacity: 0; }
+}
+@keyframes splash-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+}
+@keyframes splash-hop {
+  0% { transform: translate(-50%, -50%); }
+  18% { transform: translate(-50%, -50%) scale(1.12, 0.86); }
+  45% { transform: translate(-50%, -78%) scale(0.94, 1.08) rotate(-6deg); }
+  70% { transform: translate(-50%, -50%) scale(1.1, 0.9); }
+  85% { transform: translate(-50%, -54%) scale(0.98, 1.03); }
+  100% { transform: translate(-50%, -50%); }
+}
+@keyframes splash-burst {
+  from { transform: translate(-50%, -50%) scale(0) rotate(-90deg); }
+  to { transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) scale(1) rotate(0); }
+}
+@keyframes splash-fly {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) rotate(var(--r)) scale(1.2); }
+}
+@keyframes splash-letter {
+  from { opacity: 0; transform: translateY(46px) scale(0.3) rotate(-12deg); }
+  60% { opacity: 1; transform: translateY(-10px) scale(1.15) rotate(4deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes splash-rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes splash-spin {
+  to { rotate: 360deg; }
 }

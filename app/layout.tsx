@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import PwaClient from "@/components/PwaClient";
 import { BG } from "@/lib/theme";
+import splashDevices from "@/lib/splash-devices.json";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -25,6 +26,11 @@ export const metadata: Metadata = {
     capable: true,
     title: "BagiBareng",
     statusBarStyle: "default",
+    // iOS launch screens (scripts/splash.mjs) — first frame of the animated splash
+    startupImage: splashDevices.map((d) => ({
+      url: `/splash/${d.w}x${d.h}@${d.dpr}x.png`,
+      media: `(device-width: ${d.w}px) and (device-height: ${d.h}px) and (-webkit-device-pixel-ratio: ${d.dpr}) and (orientation: portrait)`,
+    })),
   },
   formatDetection: { telephone: false },
   icons: {

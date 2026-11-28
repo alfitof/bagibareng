@@ -1,11 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { StoreProvider, useStore } from "@/lib/store";
 import HomeScreen from "@/components/screens/HomeScreen";
 import ReviewScreen from "@/components/screens/ReviewScreen";
 import PeopleScreen from "@/components/screens/PeopleScreen";
 import AssignScreen from "@/components/screens/AssignScreen";
 import ResultScreen from "@/components/screens/ResultScreen";
+import Splash from "@/components/Splash";
 
 function Screens() {
   const { ready, bill } = useStore();
@@ -38,11 +40,14 @@ function Aurora() {
 
 /** Phone-only app: one column, never a desktop layout. */
 export default function Page() {
+  // home mounts only after the splash has fully finished, then fades in
+  const [splashDone, setSplashDone] = useState(false);
   return (
     <StoreProvider>
+      {!splashDone && <Splash onDone={() => setSplashDone(true)} />}
       <Aurora />
       <main className="relative mx-auto min-h-dvh w-full max-w-[480px]">
-        <Screens />
+        {splashDone && <Screens />}
       </main>
     </StoreProvider>
   );

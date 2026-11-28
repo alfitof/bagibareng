@@ -33,7 +33,7 @@ const VERSION = ${JSON.stringify(version)};
 const SHELL = "shell-" + VERSION;
 const STATIC = "next-static";
 const OCR = "tesseract";
-const PRECACHE = ${JSON.stringify(["/", "/manifest.webmanifest", ...icons])};
+const PRECACHE = ${JSON.stringify(["/", "/manifest.webmanifest", "/bon3d/bon.webp", ...icons])};
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
