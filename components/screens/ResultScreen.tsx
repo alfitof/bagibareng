@@ -16,30 +16,39 @@ export default function ResultScreen() {
   const [busy, setBusy] = useState(false);
   const [burst, setBurst] = useState(0);
   const [fallback, setFallback] = useState<string | null>(null);
-  const posterRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<File | null>(null);
+  /** off-screen posters: "all" = the whole bill, or one per person id */
+  const posterRefs = useRef(new Map<string, HTMLDivElement>());
+  /** pre-rendered share images, same keys */
+  const imagesRef = useRef(new Map<string, File>());
 
   // keep history in sync with what's on screen (paid marks, edits)
   useEffect(() => {
     saveToHistory();
   }, [saveToHistory]);
 
-  const makePoster = async () => {
-    if (!posterRef.current) return null;
+  const makePoster = async (key: string) => {
+    const node = posterRefs.current.get(key);
+    if (!node) return null;
     const { toBlob } = await import("html-to-image");
-    const blob = await toBlob(posterRef.current, { pixelRatio: 3, cacheBust: true });
+    const blob = await toBlob(node, { pixelRatio: 3, cacheBust: true });
+    const who = key === "all" ? "" : `-${bill?.people.find((p) => p.id === key)?.name ?? ""}`;
     return blob
-      ? new File([blob], `bagibareng-${bill?.title || "split"}.png`, { type: "image/png" })
+      ? new File([blob], `bagibareng-${bill?.title || "split"}${who}.png`, { type: "image/png" })
       : null;
   };
-  // pre-render the share image whenever the bill changes
+  // pre-render the share images whenever the bill changes: the whole bill first, then
+  // one per person (one at a time, so the phone stays smooth)
   useEffect(() => {
-    imageRef.current = null;
+    imagesRef.current = new Map();
     let alive = true;
     const t = setTimeout(async () => {
       await document.fonts?.ready;
-      const file = await makePoster().catch(() => null);
-      if (alive) imageRef.current = file;
+      const keys = [...posterRefs.current.keys()].sort((a, b) => Number(b === "all") - Number(a === "all"));
+      for (const key of keys) {
+        if (!alive) return;
+        const file = await makePoster(key).catch(() => null);
+        if (alive && file) imagesRef.current.set(key, file);
+      }
     }, 400);
     return () => {
       alive = false;
@@ -79,22 +88,29 @@ export default function ResultScreen() {
     setFallback(text);
   };
 
-  const shareImage = async () => {
+  /** share the bill as a picture — the whole bill, or just one person's part */
+  const shareImage = async (only?: string) => {
+    const key = only ?? "all";
     setBusy(true);
     try {
       // usually ready already (made in the background), so the share keeps the tap's
       // user activation — iOS refuses navigator.share after a slow await
-      const file = imageRef.current ?? (await makePoster());
+      const file = imagesRef.current.get(key) ?? (await makePoster(key));
       if (!file) throw new Error("no image");
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file] }).catch(() => {});
-      } else {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(file);
-        a.download = file.name;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        try {
+          await navigator.share({ files: [file] });
+          return;
+        } catch (e) {
+          if ((e as Error).name === "AbortError") return; // user closed the sheet
+        }
       }
+      // no file sharing here (desktop, plain http) — save the picture instead
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(file);
+      a.download = file.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     } catch {
       flash("Couldn't make the pic, sorry 😵");
     } finally {
@@ -165,7 +181,7 @@ export default function ResultScreen() {
             paid={!!bill.paid[s.person.id]}
             onToggle={() => setOpen(open === s.person.id ? null : s.person.id)}
             onPaid={() => togglePaid(s.person.id)}
-            onShare={() => shareTextOf(s.person.id)}
+            onShare={() => shareImage(s.person.id)}
           />
         ))}
 
@@ -177,11 +193,16 @@ export default function ResultScreen() {
 
       <BottomBar>
         <div className="flex gap-2.5">
-          <Button variant="outline" size="lg" className="w-14 shrink-0 px-0" onClick={shareImage} disabled={busy} aria-label="Share as image">
-            {busy ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-ink border-t-transparent" /> : <Icon name="image" />}
+          <Button variant="outline" size="lg" className="w-14 shrink-0 px-0" onClick={() => shareTextOf()} aria-label="Share as text">
+            <Icon name="text" />
           </Button>
-          <Button size="lg" className="min-w-0 flex-1 px-3 whitespace-nowrap" onClick={() => shareTextOf()}>
-            <Icon name="share" size={20} /> Send to group
+          <Button size="lg" className="min-w-0 flex-1 px-3 whitespace-nowrap" onClick={() => shareImage()} disabled={busy}>
+            {busy ? (
+              <span className="h-5 w-5 animate-spin rounded-full border-2 border-current border-t-transparent" />
+            ) : (
+              <Icon name="share" size={20} />
+            )}
+            Send to group
           </Button>
           <Button variant="dark" size="lg" className="w-14 shrink-0 px-0" aria-label="Done" onClick={() => { saveToHistory(); closeBill(); }}>
             <Icon name="check" stroke={2.8} />
@@ -206,9 +227,20 @@ export default function ResultScreen() {
         </div>
       )}
 
-      {/* rendered off-screen, captured as the shareable image */}
+      {/* rendered off-screen, captured as the shareable images */}
       <div className="pointer-events-none fixed top-0 -left-[9999px]" aria-hidden>
-        <Poster ref={posterRef} bill={bill} split={split} />
+        {["all", ...(split.shares.length > 1 ? split.shares.map((s) => s.person.id) : [])].map((key) => (
+          <Poster
+            key={key}
+            ref={(el) => {
+              if (el) posterRefs.current.set(key, el);
+              else posterRefs.current.delete(key);
+            }}
+            bill={bill}
+            split={split}
+            only={key === "all" ? undefined : key}
+          />
+        ))}
       </div>
     </div>
   );
@@ -297,7 +329,19 @@ function PersonCard({
   );
 }
 
-function Poster({ ref, bill, split }: { ref: React.Ref<HTMLDivElement>; bill: Bill; split: SplitResult }) {
+function Poster({
+  ref,
+  bill,
+  split,
+  only,
+}: {
+  ref: React.Ref<HTMLDivElement>;
+  bill: Bill;
+  split: SplitResult;
+  /** just this person's part, with every line priced */
+  only?: string;
+}) {
+  const shares = only ? split.shares.filter((s) => s.person.id === only) : split.shares;
   return (
     <div ref={ref} style={{ width: 390 }} className="bg-[#FFE8DC] p-5 font-sans text-ink">
       <div className="rounded-[26px] border-[3px] border-ink bg-paper p-5 shadow-[5px_5px_0_#231c18]">
@@ -309,11 +353,15 @@ function Poster({ ref, bill, split }: { ref: React.Ref<HTMLDivElement>; bill: Bi
             {fmtDate(bill.createdAt)}
           </span>
         </div>
-        <div className="mt-3 text-[13px] font-semibold text-ink-soft">{bill.title || "The bill"} · here&apos;s the damage</div>
-        <div className="tnum font-display text-[34px] font-extrabold">{rp(split.grandTotal)}</div>
+        <div className="mt-3 text-[13px] font-semibold text-ink-soft">
+          {bill.title || "The bill"} · {only ? "your part" : <>here&apos;s the damage</>}
+        </div>
+        <div className="tnum font-display text-[34px] font-extrabold">
+          {rp(only ? (shares[0]?.total ?? 0) : split.grandTotal)}
+        </div>
         <div className="my-4 border-t-[3px] border-dashed border-ink/20" />
         <div className="space-y-3">
-          {split.shares.map((s) => (
+          {shares.map((s) => (
             <div key={s.person.id} className="rounded-2xl border-2 border-ink px-3 py-2.5" style={{ background: s.person.color + "26" }}>
               <div className="flex items-center gap-2.5">
                 <Avatar person={s.person} size={36} ring="#231c18" />
@@ -323,14 +371,30 @@ function Poster({ ref, bill, split }: { ref: React.Ref<HTMLDivElement>; bill: Bi
                 </span>
                 <span className="tnum font-display text-[18px] font-extrabold">{rp(s.total)}</span>
               </div>
-              <div className="mt-1 pl-[46px] text-[11.5px] leading-snug text-ink-soft">
-                {s.lines.filter((l) => l.kind === "item").map((l) => l.label + (l.detail ? ` (${l.detail})` : "")).join(", ")}
-              </div>
+              {only ? (
+                <ul className="mt-2 space-y-1 pl-[46px] text-[12px] leading-snug">
+                  {s.lines.map((l, i) => (
+                    <li key={i} className="flex justify-between gap-3">
+                      <span className={l.kind === "item" ? "font-semibold" : "text-ink-soft"}>
+                        {l.label}
+                        {l.detail && <span className="text-ink-faint"> ({l.detail})</span>}
+                      </span>
+                      <span className="tnum shrink-0 font-bold">{rp(l.amount)}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="mt-1 pl-[46px] text-[11.5px] leading-snug text-ink-soft">
+                  {s.lines.filter((l) => l.kind === "item").map((l) => l.label + (l.detail ? ` (${l.detail})` : "")).join(", ")}
+                </div>
+              )}
             </div>
           ))}
         </div>
       </div>
-      <div className="mt-3 text-center text-[11.5px] font-bold text-ink-soft">pay up, no cap 🫶 · split with BagiBareng</div>
+      <div className="mt-3 text-center text-[11.5px] font-bold text-ink-soft">
+        {only ? "pls send when u can, ty 🫶" : "pay up, no cap 🫶"} · split with BagiBareng
+      </div>
     </div>
   );
 }

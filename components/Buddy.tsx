@@ -27,6 +27,8 @@ const tint = (hex: string, amt: number) => {
 };
 
 const INK = "#231c18";
+/** avatar ring width, px */
+const RING = 2.5;
 const ACC = ["#FFD23F", "#FF5FA2", "#5B8CFF", "#36C98E", "#FF7A59", "#B36BFF", "#ffffff"];
 
 export const EYES = 7;
@@ -56,17 +58,18 @@ export default function Buddy({
   const body = person.color;
   const uid = `b${seed.toString(36)}${person.color.slice(1)}`;
 
-  return (
+  // The ring is drawn inside the SVG (not a CSS box-shadow): iOS WebKit clips a
+  // box-shadow on an animated <svg>, and html-to-image draws it out of place in the
+  // share picture. The SVG is drawn RING px bigger on each side and positioned over a
+  // size×size box, so the layout is the same as without a ring.
+  const pad = ring ? (RING * 100) / size : 0;
+  const svg = (
     <svg
-      viewBox="0 0 100 100"
-      width={size}
-      height={size}
-      className={className}
-      style={{
-        borderRadius: "50%",
-        flexShrink: 0,
-        boxShadow: ring ? `0 0 0 2.5px ${ring}` : undefined,
-      }}
+      viewBox={`${-pad} ${-pad} ${100 + pad * 2} ${100 + pad * 2}`}
+      width={size + (ring ? RING * 2 : 0)}
+      height={size + (ring ? RING * 2 : 0)}
+      className={ring ? undefined : className}
+      style={ring ? { position: "absolute", top: -RING, left: -RING } : { borderRadius: "50%", flexShrink: 0 }}
       aria-hidden
     >
       <defs>
@@ -97,7 +100,20 @@ export default function Buddy({
           <Hat kind={hat} color={acc} body={body} />
         </g>
       </g>
+      {ring && (
+        // slightly overlaps the face so no hairline gap shows between them
+        <circle cx="50" cy="50" r={50 + pad / 2 - 0.4} fill="none" stroke={ring} strokeWidth={pad + 0.8} />
+      )}
     </svg>
+  );
+  if (!ring) return svg;
+  return (
+    <span
+      className={className}
+      style={{ position: "relative", display: "inline-block", width: size, height: size, flexShrink: 0, verticalAlign: "middle" }}
+    >
+      {svg}
+    </span>
   );
 }
 

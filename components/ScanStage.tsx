@@ -428,11 +428,18 @@ function runScene(
 
     ctx.globalCompositeOperation = "source-over";
     // floor glow under Bon
-    const fg = ctx.createRadialGradient(W / 2, sy + sh * 0.93, 0, W / 2, sy + sh * 0.93, sw * 0.5);
+    // a flat ellipse: the gradient is drawn in y-squashed space and the fill covers the
+    // whole circle — the old smaller rect cut the glow off in hard straight edges
+    const fr = sw * 0.5;
+    ctx.save();
+    ctx.translate(W / 2, sy + sh * 0.93);
+    ctx.scale(1, 0.4);
+    const fg = ctx.createRadialGradient(0, 0, 0, 0, 0, fr);
     fg.addColorStop(0, cheering ? "rgba(124,240,181,0.35)" : "rgba(255,190,140,0.28)");
-    fg.addColorStop(1, "rgba(0,0,0,0)");
+    fg.addColorStop(1, cheering ? "rgba(124,240,181,0)" : "rgba(255,190,140,0)");
     ctx.fillStyle = fg;
-    ctx.fillRect(sx - 40, sy + sh * 0.75, sw + 80, sh * 0.4);
+    ctx.fillRect(-fr, -fr, fr * 2, fr * 2);
+    ctx.restore();
 
     if (sprite.complete && sprite.naturalWidth) {
       const col = idx % bonMeta.cols;
