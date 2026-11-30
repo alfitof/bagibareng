@@ -25,15 +25,13 @@ function Screens() {
   );
 }
 
-/** soft moving colour blobs behind everything */
+/** warm light behind everything: peach, butter and lilac glows */
 function Aurora() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
-      <div className="absolute -top-24 -left-20 h-80 w-80 animate-aurora rounded-full bg-[#FFB59A] opacity-50 blur-3xl" />
-      <div className="absolute top-1/3 -right-24 h-72 w-72 animate-aurora rounded-full bg-[#FFE07A] opacity-40 blur-3xl [animation-delay:-6s]" />
-      <div className="absolute -bottom-24 left-1/4 h-80 w-80 animate-aurora rounded-full bg-[#C9B5FF] opacity-40 blur-3xl [animation-delay:-12s]" />
-      {/* faint dot grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgb(35_28_24/0.07)_1px,transparent_1px)] [background-size:18px_18px]" />
+<div className="absolute -top-32 -right-28 h-[24rem] w-[24rem] animate-aurora rounded-full bg-[#FFB896] opacity-60 blur-[80px]" />
+      <div className="absolute top-[38%] -left-36 h-[22rem] w-[22rem] animate-aurora rounded-full bg-[#FFD98A] opacity-50 blur-[90px] [animation-delay:-8s]" />
+      <div className="absolute -bottom-32 right-[-10%] h-[22rem] w-[22rem] animate-aurora rounded-full bg-[#CDBDF5] opacity-45 blur-[90px] [animation-delay:-16s]" />
     </div>
   );
 }

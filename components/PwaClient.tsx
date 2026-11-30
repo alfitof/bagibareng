@@ -16,6 +16,19 @@ import { useEffect } from "react";
 export default function PwaClient() {
   useEffect(() => {
     let cleanupSw: (() => void) | undefined;
+    // ── dev: never run behind a service worker ─────────────────────
+    // A worker left over from a production run on the same localhost origin would keep
+    // answering with old cached CSS/JS (stale styles + hydration mismatches). Remove it,
+    // clear its caches, and reload once if it was controlling this page.
+    if ("serviceWorker" in navigator && process.env.NODE_ENV !== "production") {
+      (async () => {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        if (!regs.length) return;
+        await Promise.all(regs.map((r) => r.unregister()));
+        if ("caches" in window) await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+        if (navigator.serviceWorker.controller) location.reload();
+      })().catch(() => {});
+    }
     // ── service worker + auto update ───────────────────────────────
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
       const hadController = !!navigator.serviceWorker.controller;

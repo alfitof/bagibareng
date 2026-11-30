@@ -11,7 +11,7 @@ import type { Person } from "@/lib/types";
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      color: ["cream", "paper", "ink", "ink-soft", "ink-faint", "line", "brand", "brand-deep", "brand-soft", "ok", "ok-soft", "warn", "warn-soft", "bad", "bad-soft"],
+      color: ["cream", "paper", "ink", "ink-soft", "ink-faint", "line", "brand", "brand-deep", "brand-soft", "ok", "ok-soft", "warn", "warn-soft", "bad", "bad-soft", "peach", "butter", "sage", "lilac", "sky"],
     },
   },
 });
@@ -20,16 +20,15 @@ const cx = (...c: (string | false | null | undefined)[]) =>
 export { cx };
 
 type BtnVariant = "brand" | "dark" | "soft" | "ghost" | "outline" | "danger";
-/** chunky "sticker" buttons: ink outline + offset shadow that squishes on press */
-const STICKER =
-  "border-[2.5px] border-ink shadow-[3px_3px_0_var(--color-ink)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_var(--color-ink)]";
+/** pill buttons: soft depth, a light top edge, a gentle press */
 const BTN: Record<BtnVariant, string> = {
-  brand: `bg-brand text-white shine ${STICKER}`,
-  dark: `bg-ink text-white ${STICKER}`,
-  soft: `bg-brand-soft text-ink ${STICKER}`,
+  brand:
+    "bg-[linear-gradient(180deg,#f06a3c,#dc4c22)] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.28),var(--shadow-pop)]",
+  dark: "bg-ink text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.14),var(--shadow-lift)]",
+  soft: "bg-brand-soft text-brand-deep",
   ghost: "text-ink-soft active:bg-black/5",
-  outline: `bg-paper text-ink ${STICKER}`,
-  danger: `bg-bad-soft text-bad ${STICKER}`,
+  outline: "surface text-ink",
+  danger: "bg-bad-soft text-bad",
 };
 
 export function Button({
@@ -45,10 +44,10 @@ export function Button({
     <button
       {...props}
       className={cx(
-        "inline-flex select-none items-center justify-center gap-2 rounded-2xl font-bold transition-all duration-100 disabled:pointer-events-none disabled:opacity-40 disabled:shadow-none",
-        size === "lg" && "h-14 px-6 text-[16px]",
+        "inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-[transform,opacity,box-shadow] duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-35 disabled:shadow-none",
+        size === "lg" && "h-14 px-6 text-[15.5px]",
         size === "md" && "h-12 px-5 text-[15px]",
-        size === "sm" && "h-9 rounded-xl px-3 text-[13px]",
+        size === "sm" && "h-9 px-3.5 text-[13px]",
         BTN[variant],
         className,
       )}
@@ -64,7 +63,7 @@ export function Card({
     <div
       {...props}
       className={cx(
-        "rounded-[24px] border-[2.5px] border-ink bg-paper shadow-[4px_4px_0_var(--color-ink)]",
+        "surface rounded-[22px]",
         className,
       )}
     />
@@ -111,13 +110,13 @@ export function Sheet({
     <Portal>
       <div className="fixed inset-0 z-50 flex items-end justify-center">
         <div
-          className="absolute inset-0 animate-fade bg-ink/40 backdrop-blur-[2px]"
+          className="absolute inset-0 animate-fade bg-ink/35 backdrop-blur-[3px]"
           onClick={onClose}
         />
-        <div className="relative max-h-[88dvh] w-full max-w-[480px] animate-sheet overflow-y-auto overscroll-contain rounded-t-[28px] border-x-[2.5px] border-t-[2.5px] border-ink bg-paper px-5 pt-3">
-          <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-ink/20" />
+        <div className="relative max-h-[88dvh] w-full max-w-[480px] animate-sheet overflow-y-auto overscroll-contain rounded-t-[30px] bg-paper px-5 pt-2.5 shadow-[0_-1px_0_rgb(23_20_15/0.04),0_-24px_60px_-20px_rgb(23_20_15/0.3)]">
+          <div className="mx-auto mb-4 h-1 w-9 rounded-full bg-ink/15" />
           {title && (
-            <h3 className="mb-4 font-display text-[20px] font-bold">{title}</h3>
+            <h3 className="mb-4 font-display text-[24px] leading-tight">{title}</h3>
           )}
           {children}
           {/* real element, not padding: padding at the end of a scroll box can get lost */}
@@ -161,7 +160,7 @@ export function MoneyInput({
   return (
     <div
       className={cx(
-        "flex h-12 items-center gap-2 rounded-2xl border-2 border-ink/15 bg-paper px-4 focus-within:border-brand",
+        "flex h-12 items-center gap-2 rounded-2xl border border-line bg-paper px-4 transition-[border-color,box-shadow] focus-within:border-ink/40 focus-within:shadow-[0_0_0_4px_rgb(23_20_15/0.06)]",
         className,
       )}
     >
@@ -196,7 +195,7 @@ export function TextInput({
     <input
       {...props}
       className={cx(
-        "h-12 w-full rounded-2xl border-2 border-ink/15 bg-paper px-4 text-[16px] font-medium outline-none placeholder:text-ink-faint focus:border-brand focus:bg-paper",
+        "h-12 w-full rounded-2xl border border-line bg-paper px-4 text-[16px] outline-none transition-[border-color,box-shadow] placeholder:text-ink-faint focus:border-ink/40 focus:shadow-[0_0_0_4px_rgb(23_20_15/0.06)]",
         className,
       )}
     />
@@ -218,12 +217,12 @@ export function Stepper({
 }) {
   const b = size === "sm" ? "h-8 w-8 text-[16px]" : "h-11 w-11 text-[20px]";
   return (
-    <div className="inline-flex items-center gap-1 rounded-2xl bg-cream p-1">
+    <div className="inline-flex items-center gap-1 rounded-full bg-cream p-1">
       <button
         type="button"
         className={cx(
           b,
-          "rounded-xl border-2 border-ink bg-paper font-bold active:scale-90 disabled:opacity-30",
+          "rounded-full bg-paper font-medium shadow-[0_1px_2px_rgb(23_20_15/0.08)] active:scale-90 disabled:opacity-30",
         )}
         disabled={value <= min}
         onClick={() => onChange(Math.max(min, value - 1))}
@@ -232,7 +231,7 @@ export function Stepper({
       </button>
       <span
         className={cx(
-          "tnum min-w-8 text-center font-bold",
+          "tnum min-w-8 text-center font-semibold",
           size === "sm" ? "text-[14px]" : "text-[17px]",
         )}
       >
@@ -242,7 +241,7 @@ export function Stepper({
         type="button"
         className={cx(
           b,
-          "rounded-xl border-2 border-ink bg-paper font-bold active:scale-90 disabled:opacity-30",
+          "rounded-full bg-paper font-medium shadow-[0_1px_2px_rgb(23_20_15/0.08)] active:scale-90 disabled:opacity-30",
         )}
         disabled={value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
@@ -262,46 +261,54 @@ export function TopBar({
   step,
   onBack,
   right,
+  children,
 }: {
   title: string;
   step?: (typeof STEPS)[number];
   onBack?: () => void;
   right?: React.ReactNode;
+  /** extra sticky rows under the progress bar — they share the header's one backdrop,
+   *  so there is no second frosted layer with its own edge */
+  children?: React.ReactNode;
 }) {
   const at = step ? STEPS.indexOf(step) : -1;
   return (
     <header className="pt-safe sticky top-0 z-30 isolate">
       <FadeBackdrop />
-      <div className="flex h-14 items-center gap-2 px-3">
+      <div className="flex h-14 items-center gap-3 px-4">
         {onBack ? (
           <button
             onClick={onBack}
             aria-label="Back"
-            className="flex h-10 w-10 items-center justify-center rounded-full active:bg-black/5"
+            className="surface flex h-10 w-10 shrink-0 items-center justify-center rounded-full active:scale-95"
           >
-            <Icon name="back" />
+            <Icon name="back" size={20} />
           </button>
         ) : (
-          <span className="w-2" />
+          <span className="w-1" />
         )}
-        <h1 className="flex-1 truncate font-display text-[18px] font-bold">
+        <h1 className="flex-1 truncate font-display text-[22px] leading-none">
           {title}
         </h1>
         {right}
       </div>
       {at >= 0 && (
-        <div className="flex gap-1.5 px-4 pb-3">
+        <div className="flex gap-2 px-4 pb-3">
           {STEPS.map((s, i) => (
             <div key={s} className="flex-1">
+              <div className="h-[3px] overflow-hidden rounded-full bg-ink/[0.07]">
+                <div
+                  className={cx(
+                    "h-full rounded-full transition-all duration-500",
+                    i < at && "w-full bg-ink",
+                    i === at && "w-full bg-brand",
+                    i > at && "w-0",
+                  )}
+                />
+              </div>
               <div
                 className={cx(
-                  "h-1.5 rounded-full transition-colors",
-                  i <= at ? "bg-brand" : "bg-line",
-                )}
-              />
-              <div
-                className={cx(
-                  "mt-1 text-[11px] font-semibold",
+                  "mt-1.5 text-[10.5px] font-medium tracking-[0.08em] uppercase",
                   i === at ? "text-ink" : "text-ink-faint",
                 )}
               >
@@ -311,6 +318,7 @@ export function TopBar({
           ))}
         </div>
       )}
+      {children}
     </header>
   );
 }
@@ -323,7 +331,7 @@ export function FadeBackdrop() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute top-0 -bottom-5 left-1/2 -z-10 w-screen -translate-x-1/2 bg-cream/60 backdrop-blur-xl [mask-image:linear-gradient(to_bottom,#000_65%,transparent)]"
+      className="pointer-events-none absolute top-0 -bottom-5 left-1/2 -z-10 w-screen -translate-x-1/2 bg-cream/92 backdrop-blur-xl backdrop-saturate-150 [mask-image:linear-gradient(to_bottom,#000_calc(100%-20px),transparent)]"
     />
   );
 }

@@ -1,46 +1,59 @@
 @import "tailwindcss";
 
+/*
+ * Design language: warm editorial. Porcelain background, near-black ink as the main
+ * colour, persimmon only as an accent. Hairline borders + soft layered shadows instead
+ * of outlines, with soft colour tints on cards. Display type is Fraunces (semibold,
+ * soft corners), UI type is Geist.
+ */
 @theme {
-  --color-cream: #fbf6ee;
-  --color-paper: #ffffff;
-  --color-ink: #1f1a17;
-  --color-ink-soft: #6f655c;
-  --color-ink-faint: #a99d90;
-  --color-line: #eee5d8;
-  --color-brand: #ff6a3d;
-  --color-brand-deep: #e84f23;
-  --color-brand-soft: #ffe8dc;
-  --color-ok: #1f9d61;
-  --color-ok-soft: #dcf4e7;
-  --color-warn: #c26a00;
-  --color-warn-soft: #fff1d6;
-  --color-bad: #d93a3a;
-  --color-bad-soft: #fde3e3;
+  --color-cream: #f3ebe0;
+  --color-paper: #fffdf9;
+  --color-ink: #17140f;
+  --color-ink-soft: #6b645c;
+  --color-ink-faint: #a39b91;
+  --color-line: #e8ddcf;
+  --color-brand: #e5582e;
+  --color-brand-deep: #c4461f;
+  --color-brand-soft: #fbede6;
+  --color-ok: #23824f;
+  --color-ok-soft: #e6f3eb;
+  --color-warn: #a2600b;
+  --color-warn-soft: #fbf1df;
+  --color-bad: #c23b32;
+  --color-bad-soft: #fae9e7;
+  /* card tints */
+  --color-peach: #ffe2d2;
+  --color-butter: #fbeab8;
+  --color-sage: #d9eadb;
+  --color-lilac: #e5ddf6;
+  --color-sky: #d8e6fb;
 
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-jakarta), sans-serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-serif), Georgia, serif;
 
-  --shadow-soft: 0 1px 2px rgb(31 26 23 / 0.04), 0 10px 30px -18px rgb(120 60 20 / 0.28);
-  --shadow-pop: 0 2px 6px rgb(31 26 23 / 0.06), 0 22px 44px -20px rgb(232 79 35 / 0.45);
+  --shadow-soft: 0 1px 2px rgb(23 20 15 / 0.04), 0 8px 24px -12px rgb(23 20 15 / 0.12);
+  --shadow-lift: 0 1px 2px rgb(23 20 15 / 0.05), 0 18px 40px -18px rgb(23 20 15 / 0.22);
+  --shadow-pop: 0 1px 2px rgb(23 20 15 / 0.08), 0 14px 30px -12px rgb(196 70 31 / 0.45);
 
-  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-sheet: sheet 0.32s cubic-bezier(0.2, 0.9, 0.25, 1) both;
-  --animate-fade: fade 0.2s ease-out both;
-  --animate-pop: pop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-  --animate-bob: bob 3.2s ease-in-out infinite;
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-sheet: sheet 0.38s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  --animate-fade: fade 0.25s ease-out both;
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+  --animate-bob: bob 4s ease-in-out infinite;
   --animate-blink: blink 4.5s infinite;
-  --animate-wave: wave 1.6s ease-in-out infinite;
-  --animate-twinkle: twinkle 1.4s ease-in-out infinite;
+  --animate-wave: wave 1.8s ease-in-out infinite;
+  --animate-twinkle: twinkle 1.6s ease-in-out infinite;
   --animate-confetti: confetti 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) both;
-  --animate-aurora: aurora 18s ease-in-out infinite;
-  --animate-float: float 5s ease-in-out infinite;
-  --animate-jelly: jelly 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  --animate-aurora: aurora 24s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-jelly: jelly 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
   --animate-shine: shine 3.6s ease-in-out infinite;
   --animate-spin-slow: spin 14s linear infinite;
 
   @keyframes bob {
-    0%, 100% { transform: translateY(0) rotate(-2deg); }
-    50% { transform: translateY(-8px) rotate(2deg); }
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50% { transform: translateY(-6px) rotate(1.5deg); }
   }
   @keyframes blink {
     0%, 92%, 100% { transform: scaleY(1); }
@@ -48,11 +61,11 @@
   }
   @keyframes wave {
     0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(-18deg); }
+    50% { transform: rotate(-16deg); }
   }
   @keyframes twinkle {
     0%, 100% { transform: scale(0.6); opacity: 0.4; }
-    50% { transform: scale(1.15); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 1; }
   }
   @keyframes confetti {
     0% { transform: translate(0, 0) rotate(0); opacity: 1; }
@@ -60,25 +73,22 @@
   }
   @keyframes aurora {
     0%, 100% { transform: translate(0, 0) scale(1); }
-    33% { transform: translate(10%, -8%) scale(1.15); }
-    66% { transform: translate(-8%, 10%) scale(0.9); }
+    50% { transform: translate(6%, 5%) scale(1.08); }
   }
   @keyframes float {
     0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-    50% { transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 8deg)); }
+    50% { transform: translateY(-7px) rotate(var(--r, 0deg)); }
   }
   @keyframes jelly {
-    0% { transform: scale(0.6); }
-    60% { transform: scale(1.12); }
-    100% { transform: scale(1); }
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
   }
   @keyframes shine {
     0% { transform: translateX(-120%) skewX(-20deg); }
     55%, 100% { transform: translateX(260%) skewX(-20deg); }
   }
-
   @keyframes rise {
-    from { opacity: 0; transform: translateY(14px); }
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: none; }
   }
   @keyframes sheet {
@@ -90,7 +100,7 @@
     to { opacity: 1; }
   }
   @keyframes pop {
-    0% { transform: scale(0.7); opacity: 0; }
+    0% { transform: scale(0.92); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
   }
 }
@@ -99,7 +109,7 @@ html,
 body {
   /* full-width frosted bars must never cause sideways scrolling (clip keeps sticky working) */
   overflow-x: clip;
-  /* like Stashed: no rubber-band / pull-to-refresh when dragging past the top or bottom */
+  /* no rubber-band / pull-to-refresh when dragging past the top or bottom */
   overscroll-behavior: none;
 }
 html {
@@ -108,11 +118,25 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 body {
-  /* transparent so the fixed aurora (z -10) shows through; html paints the cream */
+  /* transparent so the fixed backdrop (z -10) shows through; html paints the porcelain */
   background: transparent;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-feature-settings: "tnum" 0;
+  letter-spacing: -0.006em;
+  /* never fake a bold/italic the font doesn't ship */
+  font-synthesis: none;
+}
+
+/*
+ * One weight for all display type, whatever font-bold / font-extrabold says — unlayered,
+ * so it beats Tailwind's utilities (those live in @layer utilities). SOFT rounds the
+ * serif's corners: warm, not stiff.
+ */
+.font-display {
+  font-weight: 640;
+  letter-spacing: -0.025em;
+  font-variation-settings: "SOFT" 100;
 }
 
 .tnum {
@@ -121,10 +145,11 @@ body {
 
 /* receipt-style torn edge under a block */
 .zigzag {
-  --z: 10px;
+  --z: 7px;
   mask:
     conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
-  padding-bottom: calc(var(--z) + 6px);
+  /* room between the content and the teeth */
+  padding-bottom: calc(var(--z) + 26px);
 }
 
 /* hide number spinners */
@@ -170,24 +195,39 @@ html.app-mode [data-allow-save] * {
   }
 }
 
-/* glossy sweep across primary buttons */
-.shine {
-  position: relative;
-  overflow: hidden;
-}
-.shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 40%;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
-  animation: var(--animate-shine);
+@layer components {
+/* small uppercase label */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
 }
 
-/* chunky "sticker" outline used on fun cards */
-.sticker {
-  border: 2.5px solid var(--color-ink);
-  box-shadow: 4px 4px 0 var(--color-ink);
+/* white surface: hairline + soft shadow */
+.surface {
+  background: var(--color-paper);
+  border: 1px solid rgb(23 20 15 / 0.07);
+  box-shadow: var(--shadow-soft);
+}
+
+/* the dark hero surfaces: ink with a warm glow in one corner */
+.ink-surface {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(229 88 46 / 0.55), transparent 55%),
+    radial-gradient(90% 70% at 0% 100%, rgb(255 190 120 / 0.18), transparent 60%),
+    var(--color-ink);
+  color: #fff;
+}
+
+/* a 1px light edge at the top of dark surfaces */
+.ink-edge {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 1px 2px rgb(23 20 15 / 0.1),
+    0 24px 48px -24px rgb(23 20 15 / 0.55);
+}
 }
 
 .pb-safe {
@@ -195,7 +235,7 @@ html.app-mode [data-allow-save] * {
 }
 /* bottom sheets: breathing room above the home indicator / screen edge */
 .sheet-gap {
-  height: calc(max(env(safe-area-inset-bottom), 12px) + 28px);
+  height: calc(max(env(safe-area-inset-bottom), 12px) + 24px);
   flex-shrink: 0;
 }
 .pt-safe {
@@ -204,84 +244,59 @@ html.app-mode [data-allow-save] * {
 
 /* ───────── launch splash (components/Splash.tsx) ───────── */
 .splash {
-  /* the home screen's background; aurora + rays fade in on top */
+  /* the home screen's background; the glow fades in on top */
   background: var(--color-cream);
 }
-/* the splash finishes first: its foreground shrinks + fades, then home mounts */
+/* the splash finishes first: its foreground eases out, then home mounts */
 .splash-out .splash-fg {
   animation: splash-leave 0.45s cubic-bezier(0.5, 0, 0.75, 0) forwards;
 }
 .splash-fade {
-  animation: splash-fade 0.8s 0.15s ease-out both;
+  animation: splash-fade 1s 0.1s ease-out both;
 }
-.splash-rays {
-  border-radius: 50%;
-  background: repeating-conic-gradient(rgb(255 106 61 / 0.1) 0deg 9deg, transparent 9deg 18deg);
-  mask-image: radial-gradient(circle, #000 0%, transparent 40%);
-  animation:
-    splash-fade 0.8s 0.2s ease-out both,
-    splash-spin 28s linear infinite;
+.splash-halo {
+  transform: translate(-50%, -50%);
+  animation: splash-fade 1.2s 0.15s ease-out both;
 }
-.splash-glow {
+.splash-orbit {
   transform: translate(-50%, -50%);
   animation:
-    splash-fade 0.8s 0.2s ease-out both,
-    splash-pulse 2.4s ease-in-out infinite;
+    splash-fade 1s 0.3s ease-out both,
+    splash-spin 60s linear infinite;
 }
 .splash-bon {
   transform: translate(-50%, -50%);
-  animation: splash-hop 0.9s 0.1s cubic-bezier(0.3, 0.9, 0.4, 1) both;
 }
 .splash-buddy {
-  transform: translate(-50%, -50%) scale(0);
-  animation: splash-burst 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
-.splash-particle {
   opacity: 0;
-  animation: splash-fly 1.5s cubic-bezier(0.15, 0.7, 0.3, 1) both;
+  transform: translate(-50%, -50%) scale(0.6);
+  animation: splash-gather 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.splash-letter {
-  text-shadow: 3px 4px 0 #ffd23f;
-  animation: splash-letter 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+.splash-word {
+  animation: splash-up 0.9s 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .splash-tag {
-  animation: splash-rise 0.5s 1.55s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  animation: splash-up 0.9s 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 @keyframes splash-leave {
-  to { opacity: 0; transform: scale(0.92); }
+  to { opacity: 0; transform: scale(0.97); }
 }
 @keyframes splash-fade {
   from { opacity: 0; }
 }
-@keyframes splash-pulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
-  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+@keyframes splash-gather {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--x) * 1.35 - 50%), calc(var(--y) * 1.35 - 50%)) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) scale(1);
+  }
 }
-@keyframes splash-hop {
-  0% { transform: translate(-50%, -50%); }
-  18% { transform: translate(-50%, -50%) scale(1.12, 0.86); }
-  45% { transform: translate(-50%, -78%) scale(0.94, 1.08) rotate(-6deg); }
-  70% { transform: translate(-50%, -50%) scale(1.1, 0.9); }
-  85% { transform: translate(-50%, -54%) scale(0.98, 1.03); }
-  100% { transform: translate(-50%, -50%); }
-}
-@keyframes splash-burst {
-  from { transform: translate(-50%, -50%) scale(0) rotate(-90deg); }
-  to { transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) scale(1) rotate(0); }
-}
-@keyframes splash-fly {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
-  15% { opacity: 1; }
-  100% { opacity: 0; transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) rotate(var(--r)) scale(1.2); }
-}
-@keyframes splash-letter {
-  from { opacity: 0; transform: translateY(46px) scale(0.3) rotate(-12deg); }
-  60% { opacity: 1; transform: translateY(-10px) scale(1.15) rotate(4deg); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes splash-rise {
-  from { opacity: 0; transform: translateY(16px) scale(0.8); }
-  to { opacity: 1; transform: none; }
+@keyframes splash-up {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
 }
 @keyframes splash-spin {
   to { rotate: 360deg; }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const COLORS = ["#FF6A3D", "#FFD23F", "#36C98E", "#5B8CFF", "#FF5FA2", "#B36BFF"];
+const COLORS = ["#E5582E", "#F2B48F", "#17140F", "#D9C7AE", "#F6E3D6", "#8C7B6B"];
 
 /** One-shot CSS confetti burst. Remount (change `key`) to fire again. */
 export default function Confetti({ count = 70 }: { count?: number }) {

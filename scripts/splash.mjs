@@ -25,7 +25,7 @@ const bon = `
   <path d="M26 14 Q26 8 32 8 L88 8 Q94 8 94 14 L94 118 L87 112 L80 118 L73 112 L66 118 L60 112 L53 118 L46 112 L39 118 L33 112 L26 118 Z"
     fill="#FFFDF8" stroke="${INK}" stroke-width="3.6" stroke-linejoin="round"/>
   <g stroke="${INK}" stroke-width="3" stroke-linecap="round" opacity=".18"><path d="M38 84 h30 M38 94 h22 M74 84 h8 M70 94 h12"/></g>
-  <path d="M38 104 h44" stroke="#FF6A3D" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M38 104 h44" stroke="#E5582E" stroke-width="3.4" stroke-linecap="round"/>
   <g stroke="${INK}" stroke-width="3.8" stroke-linecap="round" fill="none"><path d="M42 46 q6 -8 12 0"/><path d="M66 46 q6 -8 12 0"/></g>
   <ellipse cx="40" cy="56" rx="6" ry="3.6" fill="#FF6F91" opacity=".5"/>
   <ellipse cx="80" cy="56" rx="6" ry="3.6" fill="#FF6F91" opacity=".5"/>
@@ -40,7 +40,7 @@ for (const d of devices) {
   const cx = W / 2;
   const cy = H * 0.42;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <rect width="${W}" height="${H}" fill="#FBF6EE"/>
+  <rect width="${W}" height="${H}" fill="#F3EBE0"/>
   <svg x="${cx - bw / 2}" y="${cy - bh / 2}" width="${bw}" height="${bh}" viewBox="0 0 120 140">${bon}</svg>
 </svg>`;
   const file = `public/splash/${d.w}x${d.h}@${d.dpr}x.png`;

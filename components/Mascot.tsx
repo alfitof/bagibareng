@@ -3,12 +3,16 @@ export default function Mascot({
   size = 120,
   mood = "happy",
   className = "",
+  line,
 }: {
   size?: number;
   mood?: "happy" | "thinking" | "shook" | "party";
   className?: string;
+  /** colour of the arms + paper outline; pass a light one on dark backgrounds */
+  line?: string;
 }) {
   const ink = "#231c18";
+  const edge = line ?? ink;
   return (
     <svg
       viewBox="0 0 120 140"
@@ -18,9 +22,9 @@ export default function Mascot({
       aria-hidden
     >
       {/* shadow */}
-      <ellipse cx="60" cy="134" rx="30" ry="4" fill={ink} opacity=".12" />
+      <ellipse cx="60" cy="134" rx="30" ry="4" fill={edge} opacity=".12" />
       {/* arms */}
-      <g stroke={ink} strokeWidth="4" strokeLinecap="round" fill="none">
+      <g stroke={edge} strokeWidth="4" strokeLinecap="round" fill="none">
         {mood === "party" || mood === "happy" ? (
           <>
             <path d="M24 70 C12 62 10 50 14 40" className="origin-[24px_70px] animate-wave" />
@@ -42,7 +46,7 @@ export default function Mascot({
       <path
         d="M26 14 Q26 8 32 8 L88 8 Q94 8 94 14 L94 118 L87 112 L80 118 L73 112 L66 118 L60 112 L53 118 L46 112 L39 118 L33 112 L26 118 Z"
         fill="#FFFDF8"
-        stroke={ink}
+        stroke={edge}
         strokeWidth="3.6"
         strokeLinejoin="round"
       />
@@ -50,7 +54,7 @@ export default function Mascot({
       <g stroke={ink} strokeWidth="3" strokeLinecap="round" opacity=".18">
         <path d="M38 84 h30 M38 94 h22 M74 84 h8 M70 94 h12" />
       </g>
-      <path d="M38 104 h44" stroke="#FF6A3D" strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M38 104 h44" stroke="#E5582E" strokeWidth="3.4" strokeLinecap="round" />
       {/* face */}
       <g className="origin-[60px_44px] animate-blink">
         {mood === "happy" || mood === "party" ? (
@@ -94,7 +98,7 @@ export default function Mascot({
         </g>
       )}
       {mood === "thinking" && (
-        <g fill="#FF6A3D">
+        <g fill="#E5582E">
           <path className="animate-twinkle" d="M104 18 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4z" />
           <path className="animate-twinkle [animation-delay:.5s]" d="M14 24 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z" />
         </g>

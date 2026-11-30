@@ -1,19 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Geist } from "next/font/google";
 import "./globals.css";
 import PwaClient from "@/components/PwaClient";
 import { BG } from "@/lib/theme";
 import splashDevices from "@/lib/splash-devices.json";
 
-const jakarta = Plus_Jakarta_Sans({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-geist",
   display: "swap",
 });
-const bricolage = Bricolage_Grotesque({
+const serif = Fraunces({
   subsets: ["latin"],
-  variable: "--font-bricolage",
-  weight: ["600", "700", "800"],
+  variable: "--font-serif",
+  weight: "variable",
+  axes: ["SOFT", "opsz"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -56,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${bricolage.variable}`}>
+    <html lang="en" className={`${geist.variable} ${serif.variable}`}>
       <body className="antialiased">
         <PwaClient />
         {children}
